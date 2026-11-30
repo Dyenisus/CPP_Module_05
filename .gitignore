@@ -1,0 +1,6 @@
+# Build artifacts
+*.o
+ex*/bureaucrat
+
+# Runtime output of ShrubberyCreationForm (<target>_shrubbery)
+*_shrubbery
