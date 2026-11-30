@@ -1,0 +1,74 @@
+#include "Intern.hpp"
+#include "ShrubberyCreationForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
+#include <iostream>
+
+Intern::Intern()
+{
+}
+
+Intern::Intern(const Intern &other)
+{
+	(void)other;
+}
+
+// The intern has no state, so there is nothing to copy.
+Intern &Intern::operator=(const Intern &other)
+{
+	(void)other;
+	return *this;
+}
+
+Intern::~Intern()
+{
+}
+
+AForm *Intern::createShrubbery(const std::string &target)
+{
+	return new ShrubberyCreationForm(target);
+}
+
+AForm *Intern::createRobotomy(const std::string &target)
+{
+	return new RobotomyRequestForm(target);
+}
+
+AForm *Intern::createPardon(const std::string &target)
+{
+	return new PresidentialPardonForm(target);
+}
+
+// A lookup table of (name, creator) pairs instead of an if/else chain:
+// adding a form means adding one row, not another branch.
+AForm *Intern::makeForm(const std::string &name,
+	const std::string &target) const
+{
+	typedef AForm *(*Creator)(const std::string &);
+
+	static const std::string	names[] = {
+		"shrubbery creation",
+		"robotomy request",
+		"presidential pardon"
+	};
+	static const Creator		creators[] = {
+		&Intern::createShrubbery,
+		&Intern::createRobotomy,
+		&Intern::createPardon
+	};
+	const int					count = sizeof(names) / sizeof(names[0]);
+
+	for (int i = 0; i < count; i++)
+	{
+		if (names[i] == name)
+		{
+			AForm	*form = creators[i](target);
+
+			std::cout << "Intern creates " << form->getName() << std::endl;
+			return form;
+		}
+	}
+	std::cout << "Intern cannot create \"" << name
+		<< "\": no such form exists." << std::endl;
+	return NULL;
+}
