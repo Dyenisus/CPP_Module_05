@@ -20,9 +20,9 @@ class AForm;
 class Intern
 {
 	private:
-		static AForm	*createShrubbery(const std::string &target);
-		static AForm	*createRobotomy(const std::string &target);
-		static AForm	*createPardon(const std::string &target);
+		AForm	*createShrubbery(const std::string &target) const;
+		AForm	*createRobotomy(const std::string &target) const;
+		AForm	*createPardon(const std::string &target) const;
 
 	public:
 		Intern();

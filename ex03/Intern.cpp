@@ -36,27 +36,27 @@ Intern::~Intern()
 {
 }
 
-AForm *Intern::createShrubbery(const std::string &target)
+AForm *Intern::createShrubbery(const std::string &target) const
 {
 	return new ShrubberyCreationForm(target);
 }
 
-AForm *Intern::createRobotomy(const std::string &target)
+AForm *Intern::createRobotomy(const std::string &target) const
 {
 	return new RobotomyRequestForm(target);
 }
 
-AForm *Intern::createPardon(const std::string &target)
+AForm *Intern::createPardon(const std::string &target) const
 {
 	return new PresidentialPardonForm(target);
 }
 
-// A lookup table of (name, creator) pairs instead of an if/else chain:
-// adding a form means adding one row, not another branch.
+// Table of names + pointers to member functions instead of if/else;
+// a member pointer needs an object: called as (this->*creators[i])(...).
 AForm *Intern::makeForm(const std::string &name,
 	const std::string &target) const
 {
-	typedef AForm *(*Creator)(const std::string &);
+	typedef AForm *(Intern::*Creator)(const std::string &) const;
 
 	static const std::string	names[] = {
 		"shrubbery creation",
@@ -74,7 +74,7 @@ AForm *Intern::makeForm(const std::string &name,
 	{
 		if (names[i] == name)
 		{
-			AForm	*form = creators[i](target);
+			AForm	*form = (this->*creators[i])(target);
 
 			std::cout << "Intern creates " << form->getName() << std::endl;
 			return form;
