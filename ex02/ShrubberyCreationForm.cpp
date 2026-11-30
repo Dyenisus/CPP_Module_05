@@ -50,20 +50,24 @@ const std::string &ShrubberyCreationForm::getTarget() const
 
 void ShrubberyCreationForm::executeAction() const
 {
-	std::string		filename = _target + "_shrubbery";
-	std::ofstream	out(filename.c_str());
+	static const char	*tree =
+		"       _-_\n"
+		"    /~~   ~~\\\n"
+		" /~~         ~~\\\n"
+		"{               }\n"
+		" \\  _-     -_  /\n"
+		"   ~  \\\\ //  ~\n"
+		"_- -   | | _- _\n"
+		"  _ -  | |   -_\n"
+		"      // \\\\\n";
+	std::string			filename = _target + "_shrubbery";
+	std::ofstream		out(filename.c_str());
 
 	if (!out)
 		throw FileOpenException();
-	out << "       _-_\n"
-		<< "    /~~   ~~\\\n"
-		<< " /~~         ~~\\\n"
-		<< "{               }\n"
-		<< " \\  _-     -_  /\n"
-		<< "   ~  \\\\ //  ~\n"
-		<< "_- -   | | _- _\n"
-		<< "  _ -  | |   -_\n"
-		<< "      // \\\\\n";
+	// The subject says "ASCII trees" (plural): write a small forest.
+	for (int i = 0; i < 3; i++)
+		out << tree << "\n";
 }
 
 const char *ShrubberyCreationForm::FileOpenException::what() const throw()
